@@ -382,7 +382,11 @@ HOSTLDFLAGS  := $(HOST_LFS_LDFLAGS)
 # invokes plain "ld", which does not exist there. Together with the
 # scripts/Makefile.host change, make every host link use lld in that mode.
 ifeq ($(LLVM),1)
-HOSTLDFLAGS += -fuse-ld=lld --rtlib=compiler-rt
+HOSTLDFLAGS += -fuse-ld=lld
+# Google's prebuilt clang ships compiler-rt; without it, link with libgcc.
+ifneq ($(wildcard $(shell $(HOSTCC) --rtlib=compiler-rt --print-libgcc-file-name 2>/dev/null)),)
+HOSTLDFLAGS += --rtlib=compiler-rt
+endif
 endif
 HOST_LOADLIBES := $(HOST_LFS_LIBS)
 
