@@ -104,7 +104,7 @@ KBUILD_CFLAGS	+= $(lseinstr) $(brokengasinst) $(vdso32)
 
 #ifdef CONFIG_SOC_EXYNOS9610
 ifeq ($(cc-name),gcc)
-KBUILD_CFLAGS   += -mcpu=cortex-a73.cortex-a53 -mtune=cortex-a73.cortex-a53
+KBUILD_CFLAGS	+= $(call cc-option,-mcpu=cortex-a73.cortex-a53 -mtune=cortex-a73.cortex-a53)
 endif
 ifeq ($(cc-name),clang)
 KBUILD_CFLAGS   += -march=armv8-a+crypto+crc+sha2+aes -mtune=cortex-a53 \
