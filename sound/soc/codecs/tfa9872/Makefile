@@ -20,7 +20,7 @@ ccflags-y               += -Werror
 # clang warns (-Wignored-optimization-argument) about the GCC-only flags
 # below under this -Werror; keep the build working with the LLVM toolchain
 # the Ubuntu Touch adaptation tools use.
-ccflags-y               += -Wno-error=ignored-optimization-argument
+ccflags-y               += $(call cc-disable-warning, ignored-optimization-argument)
 # clang >= 13 adds -Wunused-but-set-variable, which this vendor driver trips.
 ccflags-y               += $(call cc-disable-warning, unused-but-set-variable)
 ifdef TFADSP_32BITS
