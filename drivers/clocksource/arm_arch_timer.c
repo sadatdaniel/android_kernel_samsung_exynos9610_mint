@@ -1233,8 +1233,12 @@ static int __init arch_timer_of_init(struct device_node *np)
 	}
 
 	/* On some systems, the counter stops ticking when in suspend. */
-	arch_counter_suspend_stop = of_property_read_bool(np,
-							 "arm,no-tick-in-suspend");
+	/*
+	 * Exynos9610: the clock is about 0.6 s ahead after every suspend. The DTB is
+	 * Samsung's and has no property for it, so use the RTC for sleep time here.
+	 */
+	arch_counter_suspend_stop = of_machine_is_compatible("samsung,exynos9610") ||
+		of_property_read_bool(np, "arm,no-tick-in-suspend");
 
 	ret = arch_timer_register();
 	if (ret)
