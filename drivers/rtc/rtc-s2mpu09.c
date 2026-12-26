@@ -997,6 +997,8 @@ static int s2m_rtc_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Failed to register RTC device: %d\n", ret);
 		goto err_rtc_dev_register;
 	}
+	/* The chip starts the second when it is written, unlike a PC RTC. */
+	info->rtc_dev->set_offset_nsec = 0;
 	enable_irq(info->irq);
 
 #ifdef CONFIG_SEC_PM
